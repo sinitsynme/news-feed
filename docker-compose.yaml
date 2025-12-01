@@ -1,0 +1,21 @@
+services:
+  mongodb:
+    image: mongo:8.2.2
+    container_name: news-mongodb
+    restart: unless-stopped
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=adminpassword
+      - MONGO_INITDB_DATABASE=news_feed
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongo/mongodb_data:/data/db
+      - ./mongo/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    command: ["--auth"]
+    networks:
+      - news-api-network
+
+networks:
+  news-api-network:
+    driver: bridge
